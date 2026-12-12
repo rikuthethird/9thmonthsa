@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 9th Monthsary — For My Wife</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0b0a10;
+      --bg-card: #151320;
+      --accent-rose: #f43f5e;
+      --accent-pink: #ec4899;
+      --accent-gold: #fbbf24;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #1d1428 0%, #0b0a10 70%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .font-serif-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .font-mono-ascii {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Smooth page transitions */
+    .page-section {
+      display: none;
+      animation: fadeSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .page-section.active {
+      display: flex;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Shake animation for wrong PIN */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    /* Gift box bounce & lid open */
+    @keyframes floatGift {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(-1.5deg); }
+    }
+    .gift-float {
+      animation: floatGift 2.8s ease-in-out infinite;
+    }
+    .gift-lid {
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+      transform-origin: left bottom;
+    }
+    .gift-opened .gift-lid {
+      transform: translate(-28px, -54px) rotate(-32deg);
+      opacity: 0;
+    }
+    .gift-box-wrap {
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+    .gift-opened .gift-box-wrap {
+      transform: scale(0.85);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Mochi animations */
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(18deg); }
+    }
+    .mochi-tail {
+      transform-origin: 42px 115px;
+      animation: tailWag 0.65s ease-in-out infinite;
+    }
+    @keyframes earWiggle {
+      0%, 90%, 100% { transform: rotate(0deg); }
+      95% { transform: rotate(-6deg); }
+    }
+    .mochi-ear-left {
+      transform-origin: 62px 52px;
+      animation: earWiggle 3.8s ease-in-out infinite;
+    }
+    @keyframes blinkEyes {
+      0%, 46%, 50%, 100% { transform: scaleY(1); }
+      48% { transform: scaleY(0.08); }
+    }
+    .mochi-eyes {
+      transform-origin: center 74px;
+      animation: blinkEyes 4.2s ease-in-out infinite;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.65) translateY(24px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .pop-in {
+      animation: popIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Custom scrollbar for chat */
+    .chat-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: rgba(244, 63, 94, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose-500/30 selection:text-rose-200">
+
+  <!-- Ambient floating sparkles background -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-rose-600/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 -right-24 w-96 h-96 bg-fuchsia-600/10 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-24 left-1/3 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl"></div>
+  </div>
+
+  <main class="relative z-10 min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <!-- ==================== PAGE 1: 4-DIGIT PASSWORD ==================== -->
+    <section id="page-password" class="page-section active w-full max-w-md flex-col items-center">
+      <div class="w-full bg-[#151320]/90 backdrop-blur-xl border border-white/10 rounded-3xl p-7 sm:p-9 shadow-2xl text-center">
+        <div class="mx-auto mb-5 w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500/20 to-pink-500/20 border border-rose-400/30 flex items-center justify-center text-2xl">
+          🔒
+        </div>
+        <p class="text-xs uppercase tracking-[0.25em] text-rose-300/80 font-medium mb-2">9th Monthsary</p>
+        <h1 class="text-2xl sm:text-3xl font-semibold text-white mb-2">Enter Our Passcode</h1>
+        <p class="text-sm text-slate-400 mb-7">4 special numbers to unlock your surprise</p>
+
+        <!-- 4-digit display boxes -->
+        <div id="pin-boxes" class="flex justify-center gap-3 sm:gap-4 mb-6">
+          <div class="pin-dot w-12 h-14 sm:w-14 sm:h-16 rounded-2xl bg-[#0d0c14] border border-white/15 flex items-center justify-center text-2xl font-bold text-rose-300 transition-all"></div>
+          <div class="pin-dot w-12 h-14 sm:w-14 sm:h-16 rounded-2xl bg-[#0d0c14] border border-white/15 flex items-center justify-center text-2xl font-bold text-rose-300 transition-all"></div>
+          <div class="pin-dot w-12 h-14 sm:w-14 sm:h-16 rounded-2xl bg-[#0d0c14] border border-white/15 flex items-center justify-center text-2xl font-bold text-rose-300 transition-all"></div>
+          <div class="pin-dot w-12 h-14 sm:w-14 sm:h-16 rounded-2xl bg-[#0d0c14] border border-white/15 flex items-center justify-center text-2xl font-bold text-rose-300 transition-all"></div>
+        </div>
+
+        <!-- Hidden input for mobile/desktop keyboard support -->
+        <input id="pin-keyboard-input" type="tel" maxlength="4" inputmode="numeric" autocomplete="off" class="sr-only" aria-label="4-digit passcode" />
+
+        <!-- Numeric Keypad -->
+        <div class="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto mb-5">
+          <button type="button" data-key="1" class="keypad-btn h-12 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 text-lg font-semibold transition">1</button>
+          <button type="button" data-key="2" class="keypad-btn h-12 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 text-lg font-semibold transition">2</button>
+          <button type="button" data-key="3" class="keypad-btn h-12 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 text-lg font-semibold transition">3</button>
+          <button type="button" data-key="4" class="keypad-btn h-12 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 text-lg font-semibold transition">4</button>
+          <button type="button" data-key="5" class="keypad-btn h-12 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 text-lg font-semibold transition">5</button>
+          <button type="button" data-key="6" class="keypad-btn h-12 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 text-lg font-semibold transition">6</button>
+          <button type="button" data-key="7" class="keypad-btn h-12 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 text-lg font-semibold transition">7</button>
+          <button type="button" data-key="8" class="keypad-btn h-12 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 text-lg font-semibold transition">8</button>
+          <button type="button" data-key="9" class="keypad-btn h-12 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 text-lg font-semibold transition">9</button>
+          <button type="button" id="btn-pin-clear" class="h-12 rounded-xl bg-white/5 hover:bg-rose-500/20 active:scale-95 border border-white/10 text-xs uppercase tracking-wider text-slate-300 transition">Clear</button>
+          <button type="button" data-key="0" class="keypad-btn h-12 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 text-lg font-semibold transition">0</button>
+          <button type="button" id="btn-pin-del" class="h-12 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 text-sm text-slate-300 transition">⌫</button>
+        </div>
+
+        <button type="button" id="btn-unlock" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white font-semibold shadow-lg shadow-rose-500/25 active:scale-[0.99] transition">
+          Unlock Surprise
+        </button>
+        <p class="mt-4 text-xs text-slate-500">Tip: You can also type using your keyboard</p>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 1B: WRONG PASSWORD ==================== -->
+    <section id="page-wrong" class="page-section w-full max-w-md flex-col items-center">
+      <div class="w-full bg-[#151320]/90 backdrop-blur-xl border border-rose-500/30 rounded-3xl p-8 sm:p-10 shadow-2xl text-center">
+        <div class="mx-auto mb-5 w-20 h-20 rounded-full bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-4xl">
+          🤨
+        </div>
+        <h2 class="font-serif-quote text-3xl sm:text-4xl font-semibold text-rose-200 mb-3 italic">
+          "are you really my wife?"
+        </h2>
+        <p class="text-sm text-slate-400 mb-7">
+          Hmm... that wasn't our 4-digit passcode! Think carefully and try again, love.
+        </p>
+        <button type="button" id="btn-try-again" class="w-full py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold transition active:scale-[0.99]">
+          ← Try Again
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: FULLSCREEN 3D ASCII FLOWER + SLOW BOTTOM LETTER + NEXT ==================== -->
+    <section id="page-flower" class="page-section fixed inset-0 w-screen h-screen bg-[#040407] flex-col justify-between items-center overflow-hidden z-20">
+      <!-- Fullscreen 3D ASCII Canvas -->
+      <canvas id="ascii-flower-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+      <!-- Top subtle title -->
+      <div class="relative z-10 pt-5 sm:pt-7 px-4 text-center pointer-events-none">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-rose-400/30 text-rose-200 text-xs sm:text-sm font-serif-quote tracking-widest uppercase">
+          <span>💐</span> Happy 9th Monthsary
+        </div>
+      </div>
+
+      <!-- Bottom Overlay: Slowly Appearing Letter + Next Button -->
+      <div class="relative z-10 w-full bg-gradient-to-t from-[#040407] via-[#040407]/85 to-transparent pt-16 pb-6 sm:pb-8 px-5 sm:px-10 flex flex-col items-center text-center">
+        <div class="max-w-2xl mx-auto space-y-4">
+          <blockquote id="quote-text" class="font-serif-quote text-xl sm:text-2xl md:text-3xl leading-relaxed text-rose-50 italic font-medium min-h-[4.5rem] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"></blockquote>
+          
+          <div id="flower-next-wrap" class="opacity-0 translate-y-3 transition-all duration-1000 ease-out pointer-events-none flex items-center justify-center gap-4 pt-1">
+            <button type="button" id="btn-to-gift" class="font-serif-quote text-lg sm:text-xl tracking-wide px-9 py-2.5 rounded-full bg-gradient-to-r from-rose-500/90 to-pink-500/90 hover:from-rose-400 hover:to-pink-400 text-white font-semibold shadow-lg shadow-rose-500/30 active:scale-95 transition flex items-center gap-2 border border-rose-300/30">
+              <span>Next</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" id="btn-replay-flower" class="mt-3 text-[11px] font-serif-quote tracking-wider text-slate-400/80 hover:text-rose-300 transition">
+          ↻ Replay 3D Bloom
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: GIFT BOX -> MOCHI AI DOG ==================== -->
+    <section id="page-gift" class="page-section w-full max-w-3xl flex-col items-center">
+      
+      <!-- Gift Box Stage (Before Opening) -->
+      <div id="gift-stage" class="w-full bg-[#151320]/90 backdrop-blur-xl border border-white/10 rounded-3xl p-8 sm:p-12 shadow-2xl text-center flex flex-col items-center">
+        <p class="text-xs uppercase tracking-[0.25em] text-amber-300/80 font-medium mb-2">One More Surprise</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold text-white mb-2">You Have a Special Gift!</h2>
+        <p class="text-sm text-slate-400 mb-8">Tap the gift box below to open it</p>
+
+        <button type="button" id="btn-open-gift" class="group relative focus:outline-none cursor-pointer p-4" aria-label="Open gift box">
+          <div id="gift-svg-wrap" class="gift-box-wrap gift-float">
+            <svg width="190" height="190" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_20px_35px_rgba(244,63,94,0.3)]">
+              <!-- Box Base -->
+              <rect x="35" y="85" width="130" height="90" rx="12" fill="url(#boxGrad)" />
+              <rect x="90" y="85" width="20" height="90" fill="#FBBF24" />
+              <!-- Box Shadow under lid -->
+              <rect x="35" y="85" width="130" height="8" fill="rgba(0,0,0,0.22)" />
+              <!-- Lid -->
+              <g class="gift-lid">
+                <rect x="27" y="62" width="146" height="28" rx="8" fill="url(#lidGrad)" />
+                <rect x="90" y="62" width="20" height="28" fill="#FCD34D" />
+                <!-- Ribbon Bow -->
+                <path d="M100 62C85 38 60 36 58 52C56 64 82 64 100 62Z" fill="#FDE68A" stroke="#F59E0B" stroke-width="2" />
+                <path d="M100 62C115 38 140 36 142 52C144 64 118 64 100 62Z" fill="#FDE68A" stroke="#F59E0B" stroke-width="2" />
+                <circle cx="100" cy="60" r="8" fill="#F59E0B" />
+              </g>
+              <defs>
+                <linearGradient id="boxGrad" x1="35" y1="85" x2="165" y2="175" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#F43F5E" />
+                  <stop offset="1" stop-color="#BE123C" />
+                </linearGradient>
+                <linearGradient id="lidGrad" x1="27" y1="62" x2="173" y2="90" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FB7185" />
+                  <stop offset="1" stop-color="#E11D48" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="mt-2 inline-block px-4 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/30 text-rose-200 text-xs font-medium group-hover:bg-rose-500/30 transition">
+            ✨ Click to Unwrap ✨
+          </span>
+        </button>
+      </div>
+
+      <!-- Mochi Chat Stage (After Opening) -->
+      <div id="mochi-stage" class="hidden w-full bg-[#151320]/95 backdrop-blur-xl border border-white/10 rounded-3xl shadow-2xl overflow-hidden flex-col pop-in">
+        
+        <!-- Top Header with Mochi Avatar -->
+        <div class="p-4 sm:p-5 bg-gradient-to-r from-rose-500/15 via-pink-500/10 to-amber-500/10 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <!-- Cute Animated Mochi SVG -->
+            <div class="w-14 h-14 rounded-2xl bg-[#1e1b2e] border border-amber-300/30 flex items-center justify-center overflow-hidden shrink-0">
+              <svg width="54" height="54" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Tail -->
+                <path class="mochi-tail" d="M42 115C22 108 18 88 30 82C39 78 46 92 48 106" stroke="#FDE68A" stroke-width="11" stroke-linecap="round" />
+                <!-- Body -->
+                <ellipse cx="75" cy="116" rx="34" ry="26" fill="#FFFBEB" />
+                <ellipse cx="75" cy="118" rx="20" ry="18" fill="#FEF3C7" />
+                <!-- Collar -->
+                <rect x="52" y="96" width="46" height="9" rx="4.5" fill="#F43F5E" />
+                <circle cx="75" cy="107" r="5" fill="#FBBF24" />
+                <!-- Ears -->
+                <path class="mochi-ear-left" d="M46 58L38 26L68 46Z" fill="#FDE68A" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round" />
+                <path d="M104 58L112 26L82 46Z" fill="#FDE68A" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round" />
+                <!-- Head -->
+                <ellipse cx="75" cy="70" rx="36" ry="31" fill="#FFFBEB" />
+                <!-- Cheeks -->
+                <ellipse cx="52" cy="79" rx="6" ry="3.5" fill="#FDA4AF" opacity="0.7" />
+                <ellipse cx="98" cy="79" rx="6" ry="3.5" fill="#FDA4AF" opacity="0.7" />
+                <!-- Eyes -->
+                <g class="mochi-eyes">
+                  <circle cx="60" cy="70" r="4.5" fill="#1E1B2E" />
+                  <circle cx="58.5" cy="68.5" r="1.5" fill="#FFFFFF" />
+                  <circle cx="90" cy="70" r="4.5" fill="#1E1B2E" />
+                  <circle cx="88.5" cy="68.5" r="1.5" fill="#FFFFFF" />
+                </g>
+                <!-- Nose & Smile -->
+                <ellipse cx="75" cy="77" rx="4.5" ry="3.2" fill="#1E1B2E" />
+                <path d="M69 83C71 86 74 86 75 82C76 86 79 86 81 83" stroke="#1E1B2E" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-lg font-semibold text-white">Mochi</h2>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-medium">Smart AI Pup</span>
+              </div>
+              <p id="mochi-mode-label" class="text-xs text-slate-400">Build In</p>
+            </div>
+          </div>
+
+
+        </div>
+
+        <!-- Chat Messages Area -->
+        <div id="chat-messages" class="chat-scroll h-[360px] sm:h-[400px] overflow-y-auto p-4 sm:p-5 space-y-3.5 bg-[#0e0d16]">
+          <!-- Messages injected by JS -->
+        </div>
+
+        <!-- Quick Suggestion Chips -->
+        <div class="px-4 py-2.5 bg-[#12101c] border-t border-white/5 flex gap-2 overflow-x-auto no-scrollbar">
+          <button type="button" class="quick-chip shrink-0 px-3 py-1 rounded-full bg-white/5 hover:bg-rose-500/20 border border-white/10 text-xs text-slate-300 transition">Happy 9th monthsary!</button>
+          <button type="button" class="quick-chip shrink-0 px-3 py-1 rounded-full bg-white/5 hover:bg-rose-500/20 border border-white/10 text-xs text-slate-300 transition">Write a 9th monthsary poem</button>
+          <button type="button" class="quick-chip shrink-0 px-3 py-1 rounded-full bg-white/5 hover:bg-rose-500/20 border border-white/10 text-xs text-slate-300 transition">Give us date night ideas</button>
+          <button type="button" class="quick-chip shrink-0 px-3 py-1 rounded-full bg-white/5 hover:bg-rose-500/20 border border-white/10 text-xs text-slate-300 transition">How many days is 9 months?</button>
+          <button type="button" class="quick-chip shrink-0 px-3 py-1 rounded-full bg-white/5 hover:bg-rose-500/20 border border-white/10 text-xs text-slate-300 transition">Tell me a cute joke</button>
+        </div>
+
+        <!-- Chat Input Form -->
+        <form id="chat-form" class="p-3.5 sm:p-4 bg-[#151320] border-t border-white/10 flex gap-2.5">
+          <input id="chat-input" type="text" placeholder="Talk to Mochi... (ask questions, math, advice, poems, anything!)" autocomplete="off"
+            class="flex-1 bg-[#0b0a10] border border-white/15 focus:border-rose-400/60 focus:outline-none rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 transition" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white text-sm font-semibold shadow-md shadow-rose-500/20 active:scale-95 transition">
+            Send
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // CUSTOMIZE YOUR SURPRISE HERE
+    // =========================================================================
+    const PASSCODE = "0912"; // Change this to your 4-digit passcode!
+    const ROMANTIC_QUOTE = "“Nine months of laughter, quiet moments, and choosing each other every single day. Even in pixels and code, every flower here blooms for you.”";
+    // =========================================================================
+
+    // Quote is revealed slowly on Page 2
+
+    // Navigation helper
+    function showPage(pageId) {
+      document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+    }
+
+    // =========================================================================
+    // PAGE 1: PASSWORD LOGIC
+    // =========================================================================
+    let enteredPin = "";
+    const pinDots = document.querySelectorAll(".pin-dot");
+    const pinBoxesWrap = document.getElementById("pin-boxes");
+
+    function renderPin() {
+      pinDots.forEach((dot, idx) => {
+        if (idx < enteredPin.length) {
+          dot.textContent = "•";
+          dot.classList.add("border-rose-400", "bg-rose-500/10");
+        } else {
+          dot.textContent = "";
+          dot.classList.remove("border-rose-400", "bg-rose-500/10");
+        }
+      });
+    }
+
+    function addDigit(digit) {
+      if (enteredPin.length < 4) {
+        enteredPin += digit;
+        renderPin();
+        if (enteredPin.length === 4) {
+          setTimeout(checkPin, 180);
+        }
+      }
+    }
+
+    function checkPin() {
+      if (enteredPin === PASSCODE) {
+        showPage("page-flower");
+        startAsciiFlowerAnimation();
+      } else {
+        pinBoxesWrap.classList.add("shake");
+        setTimeout(() => {
+          pinBoxesWrap.classList.remove("shake");
+          enteredPin = "";
+          renderPin();
+          showPage("page-wrong");
+        }, 420);
+      }
+    }
+
+    document.querySelectorAll(".keypad-btn").forEach(btn => {
+      btn.addEventListener("click", () => addDigit(btn.dataset.key));
+    });
+    document.getElementById("btn-pin-clear").addEventListener("click", () => {
+      enteredPin = "";
+      renderPin();
+    });
+    document.getElementById("btn-pin-del").addEventListener("click", () => {
+      enteredPin = enteredPin.slice(0, -1);
+      renderPin();
+    });
+    document.getElementById("btn-unlock").addEventListener("click", () => {
+      if (enteredPin.length === 4) checkPin();
+      else {
+        pinBoxesWrap.classList.add("shake");
+        setTimeout(() => pinBoxesWrap.classList.remove("shake"), 400);
+      }
+    });
+    document.getElementById("btn-try-again").addEventListener("click", () => {
+      enteredPin = "";
+      renderPin();
+      showPage("page-password");
+    });
+
+    // Keyboard support on password page
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("page-password").classList.contains("active")) return;
+      if (/^[0-9]$/.test(e.key)) addDigit(e.key);
+      else if (e.key === "Backspace") {
+        enteredPin = enteredPin.slice(0, -1);
+        renderPin();
+      } else if (e.key === "Enter" && enteredPin.length === 4) {
+        checkPin();
+      }
+    });
+
+    // =========================================================================
+    // PAGE 2: FULLSCREEN 3D ANIMATED ASCII FLOWER BOUQUET (Inspired by video)
+    // =========================================================================
+    let flowerAnimId = null;
+    let letterTimerId = null;
+
+    function startSlowLetterReveal() {
+      if (letterTimerId) clearInterval(letterTimerId);
+      const quoteEl = document.getElementById("quote-text");
+      const nextWrap = document.getElementById("flower-next-wrap");
+
+      quoteEl.textContent = "";
+      nextWrap.classList.add("opacity-0", "translate-y-3", "pointer-events-none");
+      nextWrap.classList.remove("opacity-100", "translate-y-0", "pointer-events-auto");
+
+      const fullText = ROMANTIC_QUOTE;
+      let charIndex = 0;
+
+      // Start revealing slowly after the vase/stems begin growing
+      setTimeout(() => {
+        letterTimerId = setInterval(() => {
+          charIndex++;
+          quoteEl.textContent = fullText.slice(0, charIndex);
+          if (charIndex >= fullText.length) {
+            clearInterval(letterTimerId);
+            letterTimerId = null;
+            // Slowly reveal the Next button in the same font
+            setTimeout(() => {
+              nextWrap.classList.remove("opacity-0", "translate-y-3", "pointer-events-none");
+              nextWrap.classList.add("opacity-100", "translate-y-0", "pointer-events-auto");
+            }, 400);
+          }
+        }, 42);
+      }, 900);
+    }
+
+    function startAsciiFlowerAnimation() {
+      if (flowerAnimId) cancelAnimationFrame(flowerAnimId);
+      startSlowLetterReveal();
+
+      const canvas = document.getElementById("ascii-flower-canvas");
+      const ctx = canvas.getContext("2d");
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+
+      // High-resolution offscreen canvas for rich 3D-shaded bouquet of different flowers
+      const cols = 132;
+      const rows = 84;
+      const off = document.createElement("canvas");
+      off.width = cols;
+      off.height = rows;
+      const octx = off.getContext("2d");
+
+      octx.fillStyle = "#000000";
+      octx.fillRect(0, 0, cols, rows);
+
+      // Helper: 3D-shaded radial sphere/petal
+      function shadedCircle(cx, cy, r, cLight, cMid, cDark) {
+        const g = octx.createRadialGradient(cx - r * 0.28, cy - r * 0.28, r * 0.08, cx, cy, r);
+        g.addColorStop(0, cLight);
+        g.addColorStop(0.55, cMid);
+        g.addColorStop(1, cDark);
+        octx.fillStyle = g;
+        octx.beginPath();
+        octx.arc(cx, cy, r, 0, Math.PI * 2);
+        octx.fill();
+      }
+
+      // 1. Stems (drawn first, including inside the glass vase)
+      const stems = [
+        [66, 76, 66, 22, 2.0, "#15803d", "#22c55e"],
+        [63, 76, 44, 28, 1.8, "#166534", "#4ade80"],
+        [69, 76, 88, 28, 1.8, "#166534", "#4ade80"],
+        [60, 75, 30, 38, 1.6, "#15803d", "#22c55e"],
+        [72, 75, 102, 38, 1.6, "#15803d", "#22c55e"],
+        [64, 75, 52, 42, 1.5, "#166534", "#4ade80"],
+        [68, 75, 80, 42, 1.5, "#166534", "#4ade80"],
+        [62, 74, 38, 20, 1.4, "#15803d", "#22c55e"],
+        [70, 74, 94, 20, 1.4, "#15803d", "#22c55e"]
+      ];
+      stems.forEach(([x1, y1, x2, y2, lw, c1, c2]) => {
+        const sg = octx.createLinearGradient(x1, y1, x2, y2);
+        sg.addColorStop(0, c1);
+        sg.addColorStop(1, c2);
+        octx.strokeStyle = sg;
+        octx.lineWidth = lw;
+        octx.beginPath();
+        octx.moveTo(x1, y1);
+        octx.quadraticCurveTo((x1 + x2) / 2 + (x2 - 66) * 0.15, (y1 + y2) / 2, x2, y2);
+        octx.stroke();
+      });
+
+      // 2. Lush 3D Leaves around bouquet collar & stems
+      function drawLeaf3D(x, y, rx, ry, rot) {
+        octx.save();
+        octx.translate(x, y);
+        octx.rotate(rot);
+        const lg = octx.createLinearGradient(-rx, -ry, rx, ry);
+        lg.addColorStop(0, "#86efac");
+        lg.addColorStop(0.45, "#22c55e");
+        lg.addColorStop(1, "#064e3b");
+        octx.fillStyle = lg;
+        octx.beginPath();
+        octx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        octx.fill();
+        octx.restore();
+      }
+      drawLeaf3D(36, 46, 9, 3.6, -0.55);
+      drawLeaf3D(96, 46, 9, 3.6, 0.55);
+      drawLeaf3D(48, 49, 8, 3.2, -0.85);
+      drawLeaf3D(84, 49, 8, 3.2, 0.85);
+      drawLeaf3D(26, 42, 7, 2.8, -0.35);
+      drawLeaf3D(106, 42, 7, 2.8, 0.35);
+      drawLeaf3D(58, 45, 7, 2.8, -1.1);
+      drawLeaf3D(74, 45, 7, 2.8, 1.1);
+
+      // 3. 3D Faceted Glass Vase (over stems, semi-translucent with bright rim & highlights)
+      octx.save();
+      const vaseGrad = octx.createLinearGradient(46, 52, 86, 78);
+      vaseGrad.addColorStop(0, "rgba(186, 230, 253, 0.85)");
+      vaseGrad.addColorStop(0.28, "rgba(56, 189, 248, 0.58)");
+      vaseGrad.addColorStop(0.65, "rgba(14, 116, 144, 0.65)");
+      vaseGrad.addColorStop(1, "rgba(15, 23, 42, 0.9)");
+      octx.fillStyle = vaseGrad;
+      octx.beginPath();
+      octx.moveTo(52, 52);
+      octx.lineTo(80, 52);
+      octx.bezierCurveTo(88, 63, 84, 74, 76, 79);
+      octx.lineTo(56, 79);
+      octx.bezierCurveTo(48, 74, 44, 63, 52, 52);
+      octx.closePath();
+      octx.fill();
+
+      // Vase rim & specular glass streaks
+      octx.strokeStyle = "#e0f2fe";
+      octx.lineWidth = 1.4;
+      octx.beginPath();
+      octx.ellipse(66, 52, 14, 2.4, 0, 0, Math.PI * 2);
+      octx.stroke();
+
+      octx.strokeStyle = "rgba(224, 242, 254, 0.85)";
+      octx.lineWidth = 1.6;
+      octx.beginPath();
+      octx.moveTo(53, 56);
+      octx.quadraticCurveTo(49, 65, 55, 75);
+      octx.stroke();
+
+      octx.strokeStyle = "rgba(125, 211, 252, 0.5)";
+      octx.lineWidth = 1.2;
+      octx.beginPath();
+      octx.moveTo(77, 57);
+      octx.quadraticCurveTo(80, 66, 74, 75);
+      octx.stroke();
+      octx.restore();
+
+      // 4. DIFFERENT FLOWER SPECIES WITH 3D VOLUME
+      // A) Layered Rose
+      function drawRose(cx, cy, r, c1, c2, c3) {
+        for (let i = 0; i < 7; i++) {
+          const a = (i / 7) * Math.PI * 2;
+          shadedCircle(cx + Math.cos(a) * r * 0.45, cy + Math.sin(a) * r * 0.45, r * 0.56, c1, c2, c3);
+        }
+        for (let i = 0; i < 5; i++) {
+          const a = (i / 5) * Math.PI * 2 + 0.35;
+          shadedCircle(cx + Math.cos(a) * r * 0.22, cy + Math.sin(a) * r * 0.22, r * 0.42, c1, c2, c3);
+        }
+        shadedCircle(cx, cy, r * 0.28, "#fef08a", c1, c2);
+      }
+
+      // B) Cupped Tulip
+      function drawTulip(cx, cy, r, c1, c2, c3) {
+        octx.save();
+        octx.translate(cx, cy);
+        [-0.45, 0.45, 0].forEach((rot, idx) => {
+          octx.save();
+          octx.rotate(rot);
+          const tg = octx.createRadialGradient(-r * 0.15, -r * 0.3, r * 0.1, 0, 0, r);
+          tg.addColorStop(0, c1);
+          tg.addColorStop(0.6, c2);
+          tg.addColorStop(1, c3);
+          octx.fillStyle = tg;
+          octx.beginPath();
+          octx.ellipse(0, idx === 2 ? -r * 0.1 : 0, r * 0.52, r * 0.85, 0, 0, Math.PI * 2);
+          octx.fill();
+          octx.restore();
+        });
+        octx.restore();
+      }
+
+      // C) 6-Petal Star Lily
+      function drawLily(cx, cy, r, c1, c2, c3) {
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          octx.save();
+          octx.translate(cx, cy);
+          octx.rotate(a);
+          const lg = octx.createLinearGradient(0, 0, r, 0);
+          lg.addColorStop(0, c3);
+          lg.addColorStop(0.45, c2);
+          lg.addColorStop(1, c1);
+          octx.fillStyle = lg;
+          octx.beginPath();
+          octx.ellipse(r * 0.55, 0, r * 0.55, r * 0.24, 0, 0, Math.PI * 2);
+          octx.fill();
+          octx.restore();
+        }
+        shadedCircle(cx, cy, r * 0.22, "#ffffff", "#fde047", "#ca8a04");
+      }
+
+      // D) Fluffy Peony / Hydrangea Cluster
+      function drawPeony(cx, cy, r, c1, c2, c3) {
+        for (let i = 0; i < 10; i++) {
+          const a = (i / 10) * Math.PI * 2;
+          const dist = r * (0.28 + (i % 2) * 0.25);
+          shadedCircle(cx + Math.cos(a) * dist, cy + Math.sin(a) * dist, r * 0.36, c1, c2, c3);
+        }
+        shadedCircle(cx, cy, r * 0.32, "#fff1f2", c1, c2);
+      }
+
+      // E) Baby's Breath / Accent Blossoms
+      function drawBabysBreath(cx, cy) {
+        [[-3, -2], [3, -1], [0, 3], [-4, 2], [4, 2]].forEach(([dx, dy]) => {
+          shadedCircle(cx + dx, cy + dy, 1.6, "#ffffff", "#fbcfe8", "#be185d");
+        });
+      }
+
+      // Compose lush, overflowing bouquet
+      drawLily(38, 20, 9.5, "#e9d5ff", "#a855f7", "#581c87");       // Top-left Lavender Lily
+      drawLily(94, 20, 9.5, "#fbcfe8", "#ec4899", "#831843");       // Top-right Pink Lily
+      drawTulip(52, 16, 8.5, "#fecdd3", "#f43f5e", "#881337");      // Upper-left Coral-Red Tulip
+      drawTulip(80, 16, 8.5, "#fde68a", "#fb7185", "#9f1239");      // Upper-right Rose Tulip
+      drawRose(66, 22, 11.5, "#fda4af", "#e11d48", "#4c0519");      // Center Hero Crimson Rose
+      drawPeony(44, 30, 9.5, "#f9a8d4", "#db2777", "#500724");      // Mid-left Hot Pink Peony
+      drawPeony(88, 30, 9.5, "#ddd6fe", "#8b5cf6", "#2e1065");      // Mid-right Violet Peony
+      drawRose(30, 37, 8.2, "#fed7aa", "#fb7185", "#881337");       // Far-left Peach Rose
+      drawRose(102, 37, 8.2, "#fbcfe8", "#f43f5e", "#831843");      // Far-right Blush Rose
+      drawTulip(55, 38, 7.2, "#f5d0fe", "#d946ef", "#701a75");      // Lower-left Magenta Tulip
+      drawTulip(77, 38, 7.2, "#fecdd3", "#f43f5e", "#881337");      // Lower-right Rose Tulip
+      drawRose(66, 35, 8.5, "#fff1f2", "#f472b6", "#9d174d");       // Center-front Soft Pink Rose
+
+      drawBabysBreath(48, 23);
+      drawBabysBreath(84, 23);
+      drawBabysBreath(36, 29);
+      drawBabysBreath(96, 29);
+      drawBabysBreath(66, 12);
+
+      // Extract pixels + compute Sobel 3D edge/luminance shading
+      const imgData = octx.getImageData(0, 0, cols, rows).data;
+      const lumGrid = new Float32Array(cols * rows);
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const i = (y * cols + x) * 4;
+          lumGrid[y * cols + x] = (0.299 * imgData[i] + 0.587 * imgData[i + 1] + 0.114 * imgData[i + 2]) / 255;
+        }
+      }
+
+      const phrase = "9th monthsary ";
+      const cells = [];
+      let phraseIdx = 0;
+
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const idx = y * cols + x;
+          const lum = lumGrid[idx];
+          if (lum > 0.07) {
+            const i = idx * 4;
+            // Edge enhancement for crisp 3D petal/vase definition
+            const lumL = x > 0 ? lumGrid[idx - 1] : 0;
+            const lumR = x < cols - 1 ? lumGrid[idx + 1] : 0;
+            const lumU = y > 0 ? lumGrid[idx - cols] : 0;
+            const lumD = y < rows - 1 ? lumGrid[idx + cols] : 0;
+            const edge = Math.min(1, Math.hypot(lumR - lumL, lumD - lumU) * 1.4);
+
+            // Use characters from "9th monthsary" (skipping space if on bright edge so text stays dense)
+            let ch = phrase[phraseIdx % phrase.length];
+            phraseIdx++;
+            if (ch === " " && lum > 0.45) {
+              ch = phrase[phraseIdx % phrase.length];
+            }
+
+            cells.push({
+              x, y,
+              r: imgData[i],
+              g: imgData[i + 1],
+              b: imgData[i + 2],
+              lum,
+              edge,
+              ch,
+              phase: x * 0.14 + y * 0.2
+            });
+          }
+        }
+      }
+
+      // Sort from bottom of vase upward so it blooms like the video
+      cells.sort((a, b) => b.y - a.y || Math.abs(a.x - cols / 2) - Math.abs(b.x - cols / 2));
+
+      let startTime = null;
+      const revealDuration = 2800;
+
+      function renderFrame(ts) {
+        if (!document.getElementById("page-flower").classList.contains("active")) return;
+        if (!startTime) startTime = ts;
+
+        if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
+          resizeCanvas();
+        }
+
+        const w = canvas.width;
+        const h = canvas.height;
+        const elapsed = ts - startTime;
+        const progress = Math.min(1, elapsed / revealDuration);
+        const visibleCount = Math.floor(cells.length * progress);
+
+        ctx.fillStyle = "#040407";
+        ctx.fillRect(0, 0, w, h);
+
+        // Scale ASCII grid to fill the screen big and beautifully, leaving room for bottom letter
+        const availW = w * 0.92;
+        const availH = h * 0.72;
+        const cellW = availW / cols;
+        const cellH = availH / rows;
+        const scale = Math.min(cellW / 0.62, cellH);
+        const stepX = scale * 0.64;
+        const stepY = scale * 1.02;
+
+        const offsetX = (w - cols * stepX) * 0.5;
+        const offsetY = Math.max(46, (h * 0.78 - rows * stepY) * 0.5);
+
+        const fontSize = Math.max(8, Math.round(stepY * 1.05));
+        ctx.font = `700 ${fontSize}px 'JetBrains Mono', monospace`;
+        ctx.textBaseline = "top";
+
+        // Subtle 3D breathing sway after bloom
+        const swayAmp = progress >= 1 ? 1.8 : 0;
+
+        for (let i = 0; i < visibleCount; i++) {
+          const c = cells[i];
+          const pulse = 0.88 + 0.14 * Math.sin(ts * 0.0028 + c.phase);
+          const edgeBoost = 1 + c.edge * 0.25;
+          const rr = Math.min(255, Math.floor(c.r * pulse * edgeBoost));
+          const gg = Math.min(255, Math.floor(c.g * pulse * edgeBoost));
+          const bb = Math.min(255, Math.floor(c.b * pulse * edgeBoost));
+
+          const swayX = swayAmp * Math.sin(ts * 0.0018 + c.y * 0.08) * (1 - c.y / rows);
+          ctx.fillStyle = `rgb(${rr},${gg},${bb})`;
+          ctx.fillText(c.ch, offsetX + c.x * stepX + swayX, offsetY + c.y * stepY);
+        }
+
+        flowerAnimId = requestAnimationFrame(renderFrame);
+      }
+
+      flowerAnimId = requestAnimationFrame(renderFrame);
+    }
+
+    document.getElementById("btn-replay-flower").addEventListener("click", startAsciiFlowerAnimation);
+    document.getElementById("btn-to-gift").addEventListener("click", () => {
+      if (flowerAnimId) cancelAnimationFrame(flowerAnimId);
+      if (letterTimerId) clearInterval(letterTimerId);
+      showPage("page-gift");
+    });
+
+    // =========================================================================
+    // PAGE 3: GIFT BOX -> MOCHI SMART AI DOG
+    // =========================================================================
+    const giftStage = document.getElementById("gift-stage");
+    const mochiStage = document.getElementById("mochi-stage");
+
+    document.getElementById("btn-open-gift").addEventListener("click", () => {
+      giftStage.classList.add("gift-opened");
+      if (typeof confetti === "function") {
+        confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 }, colors: ["#f43f5e", "#ec4899", "#fbbf24", "#ffffff"] });
+      }
+      setTimeout(() => {
+        giftStage.classList.add("hidden");
+        mochiStage.classList.remove("hidden");
+        mochiStage.classList.add("flex");
+        initMochiChat();
+      }, 650);
+    });
+
+    // =========================================================================
+    // MOCHI CONVERSATION ENGINE (Smart Built-in Brain + Optional Live Gemini)
+    // =========================================================================
+    const chatMessagesEl = document.getElementById("chat-messages");
+    const chatForm = document.getElementById("chat-form");
+    const chatInput = document.getElementById("chat-input");
+    const mochiModeLabel = document.getElementById("mochi-mode-label");
+
+    let geminiApiKey = "";
+    const conversationHistory = [];
+    const memory = {
+      userName: null,
+      lastTopic: null,
+      turnCount: 0
+    };
+
+    function appendMessage(sender, text) {
+      const wrap = document.createElement("div");
+      wrap.className = sender === "user" ? "flex justify-end" : "flex justify-start items-end gap-2";
+
+      const bubble = document.createElement("div");
+      bubble.className = sender === "user"
+        ? "max-w-[82%] px-4 py-2.5 rounded-2xl rounded-br-sm bg-gradient-to-r from-rose-500 to-pink-500 text-white text-sm leading-relaxed shadow-md"
+        : "max-w-[85%] px-4 py-2.5 rounded-2xl rounded-bl-sm bg-[#1c192b] border border-white/10 text-slate-100 text-sm leading-relaxed whitespace-pre-line shadow-sm";
+
+      bubble.textContent = text;
+
+      if (sender === "mochi") {
+        const badge = document.createElement("div");
+        badge.className = "w-7 h-7 rounded-full bg-amber-400/20 border border-amber-300/30 flex items-center justify-center text-xs shrink-0";
+        badge.textContent = "🐶";
+        wrap.appendChild(badge);
+      }
+
+      wrap.appendChild(bubble);
+      chatMessagesEl.appendChild(wrap);
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+    }
+
+    let chatInitialized = false;
+    function initMochiChat() {
+      if (chatInitialized) return;
+      chatInitialized = true;
+      const welcome = "Woof! Happy 9th Monthsary! 🐾✨ I'm Mochi, your little smart pup gift! Ask me anything—date night ideas, love poems, math, random trivia, advice, or just chat with me!";
+      appendMessage("mochi", welcome);
+      conversationHistory.push({ role: "model", parts: [{ text: welcome }] });
+    }
+
+    // Safe math evaluator for user calculations
+    function tryEvaluateMath(raw) {
+      const cleaned = raw.toLowerCase()
+        .replace(/what is|calculate|compute|solve|equals|\?/g, "")
+        .replace(/(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)/g, "($1/100)*$2")
+        .replace(/x/g, "*")
+        .trim();
+      if (!/^[0-9+\-*/().\s]+$/.test(cleaned) || !/[0-9]/.test(cleaned) || !/[+\-*/]/.test(cleaned)) {
+        return null;
+      }
+      try {
+        const val = Function(`"use strict"; return (${cleaned});`)();
+        if (typeof val === "number" && Number.isFinite(val)) {
+          return Number.isInteger(val) ? val : Number(val.toFixed(4));
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    // Smart local response engine
+    function getSmartLocalResponse(input) {
+      const text = input.trim();
+      const lower = text.toLowerCase();
+      memory.turnCount += 1;
+
+      // 1. Name capture
+      const nameMatch = text.match(/(?:my name is|i am|i'm|call me)\s+([A-Za-z]{2,20})/i);
+      if (nameMatch && !/tired|sad|happy|hungry|bored|wife|here/i.test(nameMatch[1])) {
+        memory.userName = nameMatch[1];
+        return `Nice to properly meet you, ${memory.userName}! *wags tail happily* 🐾 I'll remember your name! How are you celebrating your 9th monthsary today?`;
+      }
+
+      // 2. Math calculation
+      const mathResult = tryEvaluateMath(text);
+      if (mathResult !== null) {
+        memory.lastTopic = "math";
+        return `Arf! Easy math for a smart pup: the answer is **${mathResult}**! 🧮 Need me to calculate anything else?`;
+      }
+
+      // 3. Date / Time / 9-month duration questions
+      if (/\b(what time|current time|time is it)\b/i.test(lower)) {
+        const now = new Date();
+        return `It's currently ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}! ⏰ Every minute with the one you love counts.`;
+      }
+      if (/\b(what day|today's date|what date|what is today)\b/i.test(lower)) {
+        const now = new Date();
+        return `Today is ${now.toLocaleDateString([], { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}! 📅`;
+      }
+      if (/(how many|days|hours|minutes|weeks).*(9|nine)\s*month/i.test(lower) || /9\s*months?\s*in\s*(days|hours|minutes|weeks)/i.test(lower)) {
+        memory.lastTopic = "monthsary_math";
+        return "9 months is roughly **274 days**, **39 weeks**, **6,576 hours**, or **394,560 minutes** of making memories together! 💛 That's a whole lot of love.";
+      }
+
+      // 4. Monthsary / Love / Relationship
+      if (/monthsary|anniversary|9th|nine months/i.test(lower)) {
+        memory.lastTopic = "monthsary";
+        const replies = [
+          "Happy 9th Monthsary!! 🎉🐾 Nine months is such a sweet milestone—long enough to have inside jokes and routines, and still full of butterflies. What's your favorite memory from these 9 months?",
+          "9 months together! 💕 That's 9 chapters of patience, laughter, and choosing each other. Want me to write a custom poem or suggest a cozy date idea?"
+        ];
+        return replies[memory.turnCount % replies.length];
+      }
+
+      if (/poem|haiku|write.*love|love note|sweet message/i.test(lower)) {
+        memory.lastTopic = "poem";
+        const poems = [
+          "Here's a 9th monthsary poem just for you:\n\nNine moons have risen, soft and bright,\nNine months of turning dark to light.\nThrough every quiet, ordinary day,\nMy heart still chooses you to stay. 🌸",
+          "A little haiku from Mochi:\n\nNine months hand in hand,\nLaughter blooms like ASCII flowers,\nHome is where you are. 🐾💛"
+        ];
+        return poems[memory.turnCount % poems.length];
+      }
+
+      if (/date\s*idea|what should we do|celebrate|dinner|movie/i.test(lower)) {
+        memory.lastTopic = "date_ideas";
+        return "Here are 3 cozy 9th-monthsary date ideas:\n1. **Blanket Fort & Movie Marathon** — string up fairy lights, grab your favorite snacks, and rewatch your first movie together.\n2. **Cook-Off Night** — pick a new recipe neither of you has tried and make dinner together with a playlist on.\n3. **Sunset Walk + Dessert** — take a slow walk, talk about your favorite memory from each of the 9 months, and grab ice cream or cake! 🍦✨";
+      }
+
+      if (/love you|miss you|wife|husband|partner/i.test(lower)) {
+        return "Aww, my little puppy heart can't handle the sweetness! 🥰 Sending the biggest tail-wag and warm hug your way!";
+      }
+
+      // 5. Follow-up handling ("another one", "more", "why?")
+      if (/^(another|more|one more|tell me another|next)/i.test(lower)) {
+        if (memory.lastTopic === "joke") return getSmartLocalResponse("tell me a joke");
+        if (memory.lastTopic === "poem") return getSmartLocalResponse("write a poem");
+        if (memory.lastTopic === "date_ideas") return "Here's another fun idea: make a **9-song shared playlist** where each song represents one month you've been together, then go for a late-night drive listening to it! 🎶";
+      }
+
+      // 6. Jokes & Riddles
+      if (/joke|funny|make me laugh/i.test(lower)) {
+        memory.lastTopic = "joke";
+        const jokes = [
+          "Why did the dog sit in the shade? Because he didn't want to be a hot dog! 🌭🐶",
+          "What do you call a magic dog? A Labracadabrador! ✨🐾",
+          "Why are couples so good at gardening? Because they know how to grow together! 🌱💕"
+        ];
+        return jokes[memory.turnCount % jokes.length];
+      }
+
+      // 7. Emotions / Check-ins
+      if (/tired|exhausted|stressed|sad|down|bad day|lonely/i.test(lower)) {
+        return "Hey, come sit by Mochi for a second. 🐾💛 It's okay to feel tired or overwhelmed. Take a slow breath, drink a glass of water, and remember you don't have to carry everything alone—you're deeply loved.";
+      }
+      if (/happy|excited|great|good|amazing|awesome/i.test(lower)) {
+        return "Yay!! *happy zoomies around the room* 🐾✨ Seeing you happy makes today 10x brighter!";
+      }
+
+      // 8. Identity & Capabilities
+      if (/who are you|what are you|your name|about you/i.test(lower)) {
+        return "I'm Mochi! 🐶 I was created specially as a 9th monthsary surprise. I can chat, do math, check the date/time, write poems, brainstorm date ideas, tell jokes, and keep you company. Ask me anything!";
+      }
+      if (/^(hi|hello|hey|yo|good morning|good evening|good afternoon)/i.test(lower)) {
+        const namePart = memory.userName ? `, ${memory.userName}` : "";
+        return `Woof! Hello${namePart}! 🐾 How's your day going? Ask me anything or tell me what's on your mind!`;
+      }
+      if (/thank|thanks|ty/i.test(lower)) {
+        return "You're so welcome! *happy tail wag* 🐾 Always here for you!";
+      }
+
+      // 9. General Knowledge Snippets
+      if (/capital of|planet|sun|moon|earth|ocean|dog|cat|python|javascript|love/i.test(lower)) {
+        if (/moon/i.test(lower)) return "Fun fact: the Moon is about 384,400 km away—and I'd still walk there and back for a treat (or for your 9th monthsary)! 🌙";
+        if (/dog|puppy|shiba/i.test(lower)) return "Dogs can learn over 150 words and read human facial expressions—though I'm biased, I think Mochi is the smartest one! 🐶";
+        if (/javascript|python|code|html/i.test(lower)) return "This whole surprise—the passcode lock, the animated ASCII bouquet, and me—was built with HTML, Tailwind CSS, Canvas, and JavaScript! 💻✨";
+      }
+
+      // 10. Intelligent contextual fallback (never a dead-end)
+      const namePrefix = memory.userName ? `${memory.userName}, ` : "";
+      if (text.endsWith("?")) {
+        return `Ooh, good question! ${namePrefix}I'd love to help with that! Ask me for poems, date ideas, math, trivia, or jokes anytime—or tell me more about what you're thinking! 🐾`;
+      }
+      return `I hear you${memory.userName ? ", " + memory.userName : ""}! 🐾 "${text}" sounds interesting—tell me a little more about it, or ask me for a 9th monthsary poem, date idea, or joke!`;
+    }
+
+    // Optional Live Gemini API call
+    async function callGeminiAPI(userText) {
+      const systemPrompt = "You are Mochi, a warm, witty, intelligent, and affectionate little dog gifted to the user's wife for their 9th monthsary. Answer every question accurately, clearly, and helpfully, while keeping a charming, loving, slightly playful tone.";
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`;
+      const payload = {
+        system_instruction: { parts: [{ text: systemPrompt }] },
+        contents: conversationHistory.slice(-12)
+      };
+
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error("API error " + res.status);
+      const data = await res.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!reply) throw new Error("Empty response");
+      return reply.trim();
+    }
+
+    async function handleSendMessage(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+
+      appendMessage("user", trimmed);
+      conversationHistory.push({ role: "user", parts: [{ text: trimmed }] });
+      chatInput.value = "";
+
+      // Show typing indicator
+      const typingId = "typing-" + Date.now();
+      const typingWrap = document.createElement("div");
+      typingWrap.id = typingId;
+      typingWrap.className = "flex justify-start items-end gap-2";
+      typingWrap.innerHTML = `<div class="w-7 h-7 rounded-full bg-amber-400/20 border border-amber-300/30 flex items-center justify-center text-xs shrink-0">🐶</div><div class="px-4 py-2.5 rounded-2xl rounded-bl-sm bg-[#1c192b] border border-white/10 text-slate-400 text-xs italic">Mochi is thinking...</div>`;
+      chatMessagesEl.appendChild(typingWrap);
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+
+      let replyText = "";
+      if (geminiApiKey) {
+        try {
+          replyText = await callGeminiAPI(trimmed);
+        } catch (err) {
+          replyText = getSmartLocalResponse(trimmed) + "\n\n(Note: Live Gemini connection failed, so I answered using my built-in brain!)";
+        }
+      } else {
+        await new Promise(r => setTimeout(r, 320));
+        replyText = getSmartLocalResponse(trimmed);
+      }
+
+      const typingEl = document.getElementById(typingId);
+      if (typingEl) typingEl.remove();
+
+      appendMessage("mochi", replyText);
+      conversationHistory.push({ role: "model", parts: [{ text: replyText }] });
+    }
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleSendMessage(chatInput.value);
+    });
+
+    document.querySelectorAll(".quick-chip").forEach(chip => {
+      chip.addEventListener("click", () => handleSendMessage(chip.textContent));
+    });
+
+  </script>
+</body>
+</html>
